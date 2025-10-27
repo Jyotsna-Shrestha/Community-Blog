@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block nav %}{% include "nav.html" %}{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="container col-xxl-8">
+        <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+            <div class="col-10 col-sm-8 col-lg-6">{% load static %}<img
+                    src="{% static 'images/hand-touching-monstera-leaf.jpg' %}"
+                    class="d-block mx-lg-auto img-fluid rounded-pill" alt="Hand touching monstera leaf" width="400"
+                    loading="lazy">
+            </div>
+            <div class="col-lg-6">
+                <h1 class="display-4 heading-text">Together, we grow greener.</h1>
+                <p class="sub-heading-text">A cozy corner for plant lovers to share their stories, tips, and love for greenery.
+                    Let’s grow together, one leaf at a time.</p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <a href="{% url 'users:signup' %}"><button type="button"
+                            class="btn btn-success btn-md px-4 me-md-2 custom-btn-font">Join the
+                            Community</button></a>
+                    <a href="{% url 'app_blog:post_list' %}"><button type="button"
+                            class="btn btn-md px-4 custom-btn-font" style="color:black">Explore Blogs
+                            →</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="conatiner my-5">
+        <h2 class="text-center mb-4 display-4 heading-text">Featured Stories</h2>
+        <div class="row mb-2">
+            {% include 'app_blog/post_section.html' %}
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

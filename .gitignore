@@ -1,0 +1,93 @@
+# Django #
+*.log
+*.pot
+*.pyc
+__pycache__
+db.sqlite3
+media
+
+# Backup files # 
+*.bak
+
+# Python # 
+*.py[cod] 
+*$py.class 
+
+# Distribution / packaging 
+.Python build/ 
+develop-eggs/ 
+dist/ 
+downloads/ 
+eggs/ 
+.eggs/ 
+lib/ 
+lib64/ 
+parts/ 
+sdist/ 
+var/ 
+wheels/ 
+*.whl
+*.egg-info/ 
+.installed.cfg 
+*.egg 
+*.manifest 
+*.spec 
+
+# === Installer Logs ===
+pip-log.txt
+pip-delete-this-directory.txt
+
+# === Unit Test / Coverage Reports ===
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# === pyenv ===
+.python-version
+
+# === celery ===
+celerybeat-schedule.*
+
+# === SageMath ===
+*.sage.py
+
+# === Virtual Environments ===
+.env
+.venv
+env/
+venv/
+myenv/
+ENV/
+env.bak/
+venv.bak/
+
+# === MkDocs ===
+/site
+
+# === mypy ===
+.mypy_cache/
+
+# === Editor Files ===
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# === macOS system files ===
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon

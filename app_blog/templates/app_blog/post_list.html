@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Blog Posts{% endblock %}
+
+{% block content %}
+{% load static %}
+
+<div class="hero mb-4 container-fluid px-0"
+    style="background-image: url('{% static 'images/tropical-background.jpg' %}');">
+    <div class="hero-textbox p-4 p-md-5">
+        <h2 class="heading-text">Latest from our plant community</h2>
+        <p class="mb-0 sub-heading-text">Read tips, stories, and grow with fellow plant lovers.</p>
+    </div>
+</div>
+
+<div class="container my-5">
+
+    {% if user.is_authenticated %}
+    <div class="d-flex justify-content-center mb-4">
+        <a href="{% url 'app_blog:post_create' %}" class="btn btn-success custom-btn-font">Create New Post</a>
+    </div>
+    {% endif %}
+
+    <h3 class="mb-4 text-left custom-font">All Blog Posts</h3>
+
+    {% if posts %}
+    {% include 'app_blog/post_section.html' %}
+
+    {% else %}
+    <div class="text-center py-5">
+        <h5 class="text-muted">No blog posts available yet.</h5>
+        {% if user.is_authenticated %}
+        <p>Start by creating your first post!</p>
+        <a href="{% url 'app_blog:post_create' %}" class="btn btn-success">Create Post</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

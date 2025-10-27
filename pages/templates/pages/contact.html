@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact{% endblock %}
+{% block nav %}{% include "nav.html" %}{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="display-5 heading-text">Get in Touch</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="sub-heading-text mb-4">
+            We’d love to hear from you! Whether you have a question, feedback, or just want to share your plant story,
+            drop us a message below.</p>
+    </div>
+</div>
+
+{% csrf_token %}
+<div class="container">
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label custom-font">Email address</label>
+        <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    <div class="mb-3">
+        <label for="exampleFormControlTextarea1" class="form-label custom-font">Message</label>
+        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+    </div>
+    <button type="button" class="btn btn-success btn-md px-4 me-md-2 custom-btn-font">Send</button>
+</div>
+{% endblock %}

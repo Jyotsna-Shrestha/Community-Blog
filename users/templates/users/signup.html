@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up{% endblock %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="my-5 p-5 rounded-4" style="background-color: #E8DFCA;">
+                <h2 class="heading-text text-center">Sign Up</h2>
+                <form method="post" action=".">
+                    {% csrf_token %}
+                
+                    <div class="mb-3">
+                        <label class="inline-block mb-2 form-font">Username</label><br>
+                        {{ form.username }}
+                    </div>
+                
+                    <div class="mb-3">
+                        <label class="inline-block mb-2 form-font">Email</label><br>
+                        {{ form.email }}
+                    </div>
+                
+                    <div class="mb-3">
+                        <label class="inline-block mb-2 form-font">Password</label><br>
+                        {{ form.password1 }}
+                    </div>
+                
+                    <div class="mb-3">
+                        <label class="inline-block mb-2 form-font">Confirm Password</label><br>
+                        {{ form.password2 }}
+                    </div>
+
+                    {% if form.errors or non_field_errors %}
+                        <div class="mb-3 p-6 bg-warning rounded-xl">
+                            {% for field in form %}
+                            {{ field.errors }}
+                            {% endfor %}
+                        
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+                    <button type="submit" class="btn btn-success custom-btn-font">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% block nav %}
+<div class="nav-scroller border-bottom">
+    <nav class="nav nav-underline justify-content-center custom-font">
+        <a class="nav-item nav-link link-body-emphasis px-2 px-md-3 {% if request.path == '/' %}fw-bold{% endif %}" href="{% url 'home' %}">Home</a>
+        <a class="nav-item nav-link link-body-emphasis px-2 px-md-3 {% if request.path == '/about/' %}fw-bold{% endif %}" href="{% url 'about' %}">About</a>
+        <a class="nav-item nav-link link-body-emphasis px-2 px-md-3 {% if request.path == '/blog/' %}fw-bold{% endif %}" href="{% url 'app_blog:post_list' %}">Blog</a>
+        <a class="nav-item nav-link link-body-emphasis px-2 px-md-3" href="#">Houseplants</a>
+        <a class="nav-item nav-link link-body-emphasis px-2 px-md-3" href="#">Care Tips</a>
+    </nav>
+</div>
+{% endblock %}
